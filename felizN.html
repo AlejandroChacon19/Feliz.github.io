@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad Maricelo!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f2efe4; /* Color Hueso / Roto */
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 8px solid #d4af37; /* Marco Dorado */
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #b22222; /* Rojo Navidad */
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .mexico {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #1a472a; /* Verde México */
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: #b22222;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.4);
+            transition: 0.3s;
+            position: relative;
+            z-index: 11;
+        }
+
+        .btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Estilo para los vestidos azules */
+        .dress {
+            position: absolute;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 15;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-400px) scale(1.5) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        .snow {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Feliz Navidad,</h1>
+        <h2>Maricelo!</h2>
+        <div style="font-size: 2rem; margin: 15px 0;">🎄🎁✨</div>
+        <p class="mexico">Desde México 🇲🇽</p>
+        
+        <button class="btn" onclick="lanzarSorpresa()">¡ABRIR REGALO! 🎁</button>
+    </div>
+
+    <script>
+        function lanzarSorpresa() {
+            // 1. Lanzar Confeti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#b22222', '#1a472a', '#d4af37', '#0000FF'] // Incluye azul
+            });
+
+            // 2. Lanzar Vestidos Azules
+            for (let i = 0; i < 6; i++) {
+                crearVestido();
+            }
+        }
+
+        function crearVestido() {
+            const dress = document.createElement('div');
+            dress.innerHTML = '👗'; // Emoji de vestido
+            dress.classList.add('dress');
+            
+            // Aparecen cerca del botón
+            const x = window.innerWidth / 2 + (Math.random() * 200 - 100);
+            const y = window.innerHeight / 2;
+            
+            dress.style.left = x + 'px';
+            dress.style.top = y + 'px';
+            
+            document.body.appendChild(dress);
+            
+            // Limpiar el elemento después de la animación
+            setTimeout(() => {
+                dress.remove();
+            }, 2500);
+        }
+
+        function crearNieve() {
+            const flake = document.createElement('div');
+            flake.classList.add('snow');
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.width = Math.random() * 5 + 2 + 'px';
+            flake.style.height = flake.style.width;
+            flake.style.opacity = Math.random();
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            
+            document.body.appendChild(flake);
+            setTimeout(() => flake.remove(), 5000);
+        }
+        setInterval(crearNieve, 100);
+    </script>
+</body>
+</html>
